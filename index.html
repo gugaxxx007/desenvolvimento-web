@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mente Aberta | Plataforma de Educação Profissional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis e Reset */
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #564FD8;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #1A1A2E;
+            --darker: #0F0F1B;
+            --light: #F5F7FF;
+            --gray: #8A8AA3;
+            --success: #2ECC71;
+            --warning: #F39C12;
+            --error: #E74C3C;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Container principal */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Profissional */
+        header {
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+
+        /* Menu Mobile */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 8px;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            justify-content: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-outline:hover {
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        /* Modal de Autenticação Profissional */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--dark);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            animation: slideUp 0.4s ease;
+            margin: 20px auto;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 5px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--light);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--light);
+            font-family: inherit;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 45px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: var(--light);
+        }
+
+        .form-footer {
+            margin-top: 25px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.9rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .alert-success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        /* Hero Section Profissional */
+        .hero {
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 35px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 400px;
+        }
+
+        .hero-graphic {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-graphic::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .graphic-element {
+            font-size: 4rem;
+            color: white;
+            z-index: 2;
+        }
+
+        /* Seção de Recursos Educacionais */
+        .features-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Seção de Cursos */
+        .courses-section {
+            padding: 80px 0;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .course-category {
+            display: inline-block;
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .course-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .course-info {
+            display: flex;
+            gap: 15px;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .course-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Seção de Métricas */
+        .metrics-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .metric-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .metric-label {
+            color: var(--gray);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Footer Profissional */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 25px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 35px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--card-border);
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Overlay para menu mobile */
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+
+        .nav-overlay.active {
+            display: block;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 80px 25px 30px;
+                transition: var(--transition);
+                border-left: 1px solid var(--card-border);
+                z-index: 999;
+                overflow-y: auto;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+                margin-bottom: 30px;
+            }
+
+            nav a {
+                display: block;
+                padding: 12px 0;
+                font-size: 1.1rem;
+                width: 100%;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .auth-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+                min-height: auto;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-visual {
+                height: 250px;
+                order: -1;
+            }
+
+            .hero-graphic {
+                height: 200px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+                margin: 10px auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .feature-card,
+            .course-card {
+                padding: 20px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .metric-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay para menu mobile -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2 class="modal-title">Bem-vindo de volta!</h2>
+                <p class="modal-subtitle">Entre na sua conta para continuar aprendendo</p>
+            </div>
+            
+            <div id="loginAlert" class="alert alert-error"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Sua senha" required>
+                    <button type="button" class="password-toggle" id="loginPasswordToggle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 20px;" id="loginSubmit">
+                    <span id="loginText">Entrar na conta</span>
+                    <div class="loading" id="loginLoading" style="display: none;"></div>
+                </button>
+            </form>
+
+            <div class="form-footer">
+                <p>Não tem uma conta? <a href="#" id="showRegister">Cadastre-se agora</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2 class="modal-title">Crie sua conta</h2>
+                <p class="modal-subtitle">Junte-se a milhares de aprendizes</p>
+            </div>
+            
+            <div id="registerAlert" class="alert alert-error"></div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label" for="registerName">Nome completo</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="Seu nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerEmail">E-mail</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerPassword">Senha</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Mínimo 6 caracteres" required minlength="6">
+                    <button type="button" class="password-toggle" id="registerPasswordToggle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerConfirmPassword">Confirmar senha</label>
+                    <input type="password" id="registerConfirmPassword" class="form-input" placeholder="Digite a senha novamente" required>
+                    <button type="button" class="password-toggle" id="registerConfirmPasswordToggle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 20px;" id="registerSubmit">
+                    <span id="registerText">Criar conta gratuita</span>
+                    <div class="loading" id="registerLoading" style="display: none;"></div>
+                </button>
+            </form>
+
+            <div class="form-footer">
+                <p>Ao se cadastrar, você concorda com nossos <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-brain logo-icon"></i>
+                    Mente Aberta
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#features">Recursos</a></li>
+                        <li><a href="#courses">Cursos</a></li>
+                        <li><a href="#metrics">Resultados</a></li>
+                    </ul>
+                    
+                    <div class="auth-buttons">
+                        <a href="#" class="btn btn-outline" id="loginBtn">Entrar</a>
+                        <a href="#" class="btn btn-primary" id="registerBtn">Cadastrar</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">🎓 Educação de Excelência</span>
+                    <h1 class="hero-title">Transforme seu Potencial em Conhecimento</h1>
+                    <p class="hero-subtitle">Descubra uma plataforma educacional inovadora com cursos especializados, recursos interativos e uma metodologia que acelera seu aprendizado.</p>
+                    <div class="hero-buttons">
+                        <a href="#courses" class="btn btn-primary">
+                            <i class="fas fa-graduation-cap"></i>
+                            Explorar Cursos
+                        </a>
+                        <a href="#" class="btn btn-outline" id="heroRegisterBtn">
+                            <i class="fas fa-rocket"></i>
+                            Começar Agora
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="hero-graphic">
+                        <i class="fas fa-graduation-cap graphic-element"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Recursos -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Por que nos escolher</span>
+                <h2 class="section-title">Recursos Educacionais Inovadores</h2>
+                <p class="section-desc">Uma experiência de aprendizado completa com ferramentas modernas e metodologias eficazes.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-video feature-icon"></i>
+                    <h3 class="feature-title">Videoaulas Profissionais</h3>
+                    <p class="feature-desc">Conteúdo em vídeo de alta qualidade com instrutores especializados e exemplos práticos.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-file-alt feature-icon"></i>
+                    <h3 class="feature-title">Material Didático Completo</h3>
+                    <p class="feature-desc">Apostilas, exercícios e recursos complementares para um aprendizado aprofundado.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3 class="feature-title">Acompanhamento de Progresso</h3>
+                    <p class="feature-desc">Monitore seu desenvolvimento com métricas detalhadas e relatórios personalizados.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-users feature-icon"></i>
+                    <h3 class="feature-title">Comunidade Ativa</h3>
+                    <p class="feature-desc">Interaja com outros estudantes e instrutores em fóruns dedicados e grupos de estudo.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h3 class="feature-title">Acesso Multiplataforma</h3>
+                    <p class="feature-desc">Estude onde e quando quiser com nossa plataforma responsiva para todos os dispositivos.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-certificate feature-icon"></i>
+                    <h3 class="feature-title">Certificação Reconhecida</h3>
+                    <p class="feature-desc">Receba certificados válidos que comprovam suas habilidades e conhecimentos adquiridos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Cursos -->
+    <section class="courses-section" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nossos Programas</span>
+                <h2 class="section-title">Cursos em Destaque</h2>
+                <p class="section-desc">Selecione entre uma variedade de cursos ministrados por especialistas do mercado.</p>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <span class="course-category">Tecnologia</span>
+                    <h3 class="course-title">Desenvolvimento Web Full Stack</h3>
+                    <p class="course-desc">Aprenda a criar aplicações web completas com as tecnologias mais demandadas do mercado.</p>
+                    <div class="course-meta">
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 120h</span>
+                            <span><i class="fas fa-signal"></i> Intermediário</span>
+                        </div>
+                        <button class="btn btn-primary btn-small" onclick="showLoginModal()">
+                            Inscrever-se
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <span class="course-category">Design</span>
+                    <h3 class="course-title">UX/UI Design e Prototipagem</h3>
+                    <p class="course-desc">Domine as técnicas de design centrado no usuário e criação de interfaces intuitivas.</p>
+                    <div class="course-meta">
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 80h</span>
+                            <span><i class="fas fa-signal"></i> Iniciante</span>
+                        </div>
+                        <button class="btn btn-primary btn-small" onclick="showLoginModal()">
+                            Inscrever-se
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <span class="course-category">Negócios</span>
+                    <h3 class="course-title">Marketing Digital e Growth</h3>
+                    <p class="course-desc">Estratégias comprovadas para crescimento de negócios no ambiente digital.</p>
+                    <div class="course-meta">
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 60h</span>
+                            <span><i class="fas fa-signal"></i> Todos os níveis</span>
+                        </div>
+                        <button class="btn btn-primary btn-small" onclick="showLoginModal()">
+                            Inscrever-se
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Métricas -->
+    <section class="metrics-section" id="metrics">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nossos números</span>
+                <h2 class="section-title">Resultados que Comprometem</h2>
+                <p class="section-desc">Milhares de estudantes já transformaram suas carreiras através da nossa plataforma.</p>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-number">10K+</div>
+                    <div class="metric-label">Estudantes Ativos</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">500+</div>
+                    <div class="metric-label">Cursos Disponíveis</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">95%</div>
+                    <div class="metric-label">Taxa de Satisfação</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">50+</div>
+                    <div class="metric-label">Instrutores Especialistas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Mente Aberta</h3>
+                    <p style="color: var(--gray); margin-bottom: 20px; line-height: 1.6;">Transformando vidas através da educação de qualidade e acessível.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Cursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Tecnologia</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Design</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Negócios</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Desenvolvimento Pessoal</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Institucional</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Sobre Nós</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                        <li><a href="#metrics"><i class="fas fa-chevron-right"></i> Resultados</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Carreiras</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Suporte</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Central de Ajuda</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contato</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidade</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Mente Aberta. Todos os direitos reservados. | Educação que transforma</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== SISTEMA DE CADASTRO SIMPLES E PROFISSIONAL ==========
+        
+        // Estado da aplicação
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('menteAbertaUsers')) || [];
+
+        // Elementos do DOM
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const heroRegisterBtn = document.getElementById('heroRegisterBtn');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const closeModals = document.querySelectorAll('.close-modal');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginAlert = document.getElementById('loginAlert');
+        const registerAlert = document.getElementById('registerAlert');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const navOverlay = document.getElementById('navOverlay');
+
+        // Inicializar aplicação
+        function initializeApp() {
+            setupPasswordToggles();
+            setupEventListeners();
+            checkAuthState();
+        }
+
+        // Configurar toggles de senha
+        function setupPasswordToggles() {
+            const toggles = [
+                { toggle: 'loginPasswordToggle', input: 'loginPassword' },
+                { toggle: 'registerPasswordToggle', input: 'registerPassword' },
+                { toggle: 'registerConfirmPasswordToggle', input: 'registerConfirmPassword' }
+            ];
+
+            toggles.forEach(({ toggle, input }) => {
+                const toggleBtn = document.getElementById(toggle);
+                const inputField = document.getElementById(input);
+
+                if (toggleBtn && inputField) {
+                    toggleBtn.addEventListener('click', () => {
+                        const type = inputField.type === 'password' ? 'text' : 'password';
+                        inputField.type = type;
+                        const icon = toggleBtn.querySelector('i');
+                        icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+                    });
+                }
+            });
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Botões de autenticação
+            if (loginBtn) loginBtn.addEventListener('click', showLoginModal);
+            if (registerBtn) registerBtn.addEventListener('click', showRegisterModal);
+            if (heroRegisterBtn) heroRegisterBtn.addEventListener('click', showRegisterModal);
+            if (showRegister) showRegister.addEventListener('click', showRegisterModal);
+            if (showLogin) showLogin.addEventListener('click', showLoginModal);
+
+            // Fechar modais
+            closeModals.forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+
+            // Fechar modal ao clicar fora
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal || e.target === registerModal) {
+                    closeAllModals();
+                }
+            });
+
+            // Formulários
+            if (loginForm) loginForm.addEventListener('submit', handleLogin);
+            if (registerForm) registerForm.addEventListener('submit', handleRegister);
+
+            // Menu mobile
+            if (mobileMenuBtn && mainNav && navOverlay) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+                navOverlay.addEventListener('click', closeMobileMenu);
+            }
+
+            // Navegação suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const offsetTop = targetElement.offsetTop - 80;
+                        
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                        
+                        closeMobileMenu();
+                    }
+                });
+            });
+        }
+
+        // Menu mobile
+        function toggleMobileMenu() {
+            mainNav.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeMobileMenu() {
+            mainNav.classList.remove('active');
+            navOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Verificar estado de autenticação
+        function checkAuthState() {
+            const savedUser = localStorage.getItem('menteAbertaCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateAuthUI(currentUser);
+            }
+        }
+
+        // Mostrar modal de login
+        function showLoginModal(e) {
+            if (e) e.preventDefault();
+            closeMobileMenu();
+            loginModal.style.display = 'block';
+            registerModal.style.display = 'none';
+        }
+
+        // Mostrar modal de cadastro
+        function showRegisterModal(e) {
+            if (e) e.preventDefault();
+            closeMobileMenu();
+            registerModal.style.display = 'block';
+            loginModal.style.display = 'none';
+        }
+
+        // Fechar todos os modais
+        function closeAllModals() {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'none';
+        }
+
+        // Manipular login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const submitBtn = document.getElementById('loginSubmit');
+            
+            if (!email || !password) {
+                showAlert(loginAlert, 'Por favor, preencha todos os campos!', 'error');
+                return;
+            }
+
+            setLoading(submitBtn, true);
+            
+            // Simular processamento
+            setTimeout(() => {
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('menteAbertaCurrentUser', JSON.stringify(user));
+                    showAlert(loginAlert, 'Login realizado com sucesso!', 'success');
+                    
+                    setTimeout(() => {
+                        closeAllModals();
+                        loginForm.reset();
+                        setLoading(submitBtn, false);
+                        updateAuthUI(user);
+                    }, 1500);
+                } else {
+                    setLoading(submitBtn, false);
+                    showAlert(loginAlert, 'E-mail ou senha incorretos!', 'error');
+                }
+            }, 1000);
+        }
+
+        // Manipular cadastro
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const submitBtn = document.getElementById('registerSubmit');
+            
+            // Validações
+            if (!name || !email || !password || !confirmPassword) {
+                showAlert(registerAlert, 'Por favor, preencha todos os campos!', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAlert(registerAlert, 'As senhas não coincidem!', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert(registerAlert, 'A senha deve ter pelo menos 6 caracteres!', 'error');
+                return;
+            }
+
+            // Verificar se usuário já existe
+            if (users.find(u => u.email === email)) {
+                showAlert(registerAlert, 'Este e-mail já está cadastrado!', 'error');
+                return;
+            }
+
+            setLoading(submitBtn, true);
+            
+            // Simular processamento
+            setTimeout(() => {
+                const newUser = {
+                    id: Date.now().toString(),
+                    name: name,
+                    email: email,
+                    password: password,
+                    createdAt: new Date().toISOString()
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('menteAbertaUsers', JSON.stringify(users));
+                
+                currentUser = newUser;
+                localStorage.setItem('menteAbertaCurrentUser', JSON.stringify(newUser));
+                
+                showAlert(registerAlert, 'Conta criada com sucesso! Bem-vindo!', 'success');
+                
+                setTimeout(() => {
+                    closeAllModals();
+                    registerForm.reset();
+                    setLoading(submitBtn, false);
+                    updateAuthUI(newUser);
+                }, 2000);
+            }, 1000);
+        }
+
+        // Logout
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('menteAbertaCurrentUser');
+            updateAuthUI(null);
+            showWelcomeMessage('Logout realizado com sucesso!');
+        }
+
+        // Mostrar alerta
+        function showAlert(alertElement, message, type) {
+            if (!alertElement) return;
+            
+            alertElement.textContent = message;
+            alertElement.className = `alert alert-${type}`;
+            alertElement.style.display = 'block';
+            
+            setTimeout(() => {
+                alertElement.style.display = 'none';
+            }, 5000);
+        }
+
+        // Estado de loading
+        function setLoading(button, isLoading) {
+            if (!button) return;
+            
+            const text = button.querySelector('span');
+            const loading = button.querySelector('.loading');
+            
+            if (isLoading) {
+                if (text) text.style.display = 'none';
+                if (loading) loading.style.display = 'inline-block';
+                button.disabled = true;
+            } else {
+                if (text) text.style.display = 'inline-block';
+                if (loading) loading.style.display = 'none';
+                button.disabled = false;
+            }
+        }
+
+        // Atualizar UI após autenticação
+        function updateAuthUI(user) {
+            const authButtons = document.querySelector('.auth-buttons');
+            if (!authButtons) return;
+            
+            if (user) {
+                authButtons.innerHTML = `
+                    <span style="color: var(--primary); margin-right: 15px; font-size: 0.9rem;">
+                        <i class="fas fa-user-circle"></i> Olá, ${user.name}
+                    </span>
+                    <button class="btn btn-outline" id="logoutBtn">Sair</button>
+                `;
+                
+                document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+                
+                showWelcomeMessage(`Bem-vindo de volta, ${user.name}!`);
+            } else {
+                authButtons.innerHTML = `
+                    <a href="#" class="btn btn-outline" id="loginBtn">Entrar</a>
+                    <a href="#" class="btn btn-primary" id="registerBtn">Cadastrar</a>
+                `;
+                
+                // Reatribuir event listeners
+                document.getElementById('loginBtn').addEventListener('click', showLoginModal);
+                document.getElementById('registerBtn').addEventListener('click', showRegisterModal);
+            }
+        }
+
+        // Mensagem de boas-vindas
+        function showWelcomeMessage(message) {
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success';
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1000;
+                max-width: 90%;
+                text-align: center;
+                padding: 12px 20px;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i> ${message}
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Inicializar a aplicação quando o DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', initializeApp);
+
+        // Prevenir comportamento padrão de links vazios
+        document.addEventListener('click', (e) => {
+            if (e.target.getAttribute('href') === '#') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
